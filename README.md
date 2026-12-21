@@ -1,62 +1,162 @@
-# Python Runner — free Chrome extension
+# Python Runner: Python Code Runner and Playground for Chrome
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-install_free-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C-python-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-p/lioibcedpohmlcepmignijeddplkejpo)
 [![Offline](https://img.shields.io/badge/works_offline-blueviolet)]()
 
-*Python code in front of you, and the machine has no interpreter? Run it right now — in a browser tab, without installing anything.*
-
-Python Runner is a local code runner for Chrome: paste a snippet or drop a `.py` file, press Run, read the output. The interpreter lives inside the extension, so your script never leaves your computer — no server, no account, no internet needed.
+Python Runner is a free Python playground that opens in a Chrome tab. Paste code or drop a `.py` file, press Run and read the output. You don't need to install Python or sign up. CPython 3 (Pyodide) lives inside the extension with the full standard library, numpy and pandas, so your code never leaves your computer.
 
 <p align="center">
-  <img src="run-flow.png" alt="Python Runner — paste code, press Run, read the output">
+  <img src="run-flow.png" alt="Python Runner: Python playground with code editor, Run button and output">
 </p>
 
-## What it does
+## What you can do with it
 
-Once installed, Python Runner opens in its own tab: editor on the left, output on the right. Paste a snippet, drop a file, or open one — and the script runs top to bottom, exactly as written:
+- Test a snippet from a tutorial, a chat or a GitHub issue before you use it.
+- Use it as a Python sandbox to try an idea without touching your system Python.
+- Check data with a few lines of pandas or numpy without creating a virtual environment.
+- Test a regex or a date calculation**.
+- Show code in class** on a computer where you can't install anything.
+- Open a colleague's script and see what it prints.
 
-- **Syntax highlighting, line numbers, auto-indent** — pasted code is readable the moment it lands.
-- **Run with one button or Ctrl+Enter** — and **Stop** halts even an infinite loop, so you don't have to open a task manager.
-- **Output streams live** — and errors show a real CPython traceback with matching line numbers, the same thing a terminal would print.
-- **Stdin field for `input()`** — interactive scripts ask questions and pick up where they paused, the same rhythm you'd get in a terminal.
-- **Snippets saved on the device** — reopen yesterday's script in one click.
+## How to execute .py files without installing Python
 
-There is no server on the other end of this. The interpreter lives inside the extension itself, so your script never leaves the computer and everything keeps working with the network gone: on a plane, behind a corporate firewall, on a locked-down work laptop — same as at home.
-
-## Who it's for
-
-Anyone who needs to run Python **right now** on a machine where installing Python is not an option: school computers, work laptops, someone else's desk. Five lines from a tutorial, a fix copied out of a GitHub issue, a whole `.py` file from a colleague — paste it, drop it, or open it, and it runs.
-
-If you're going to keep writing code, you'll eventually want a full Python install with packages and virtual environments — and this extension is not that. It is the shortest path between "I have Python code" and "it ran", for machines where the classic setup is refused.
-
-## Quick Start
-
-Two steps, about fifteen seconds:
-
-1. **[Install from Chrome Web Store](https://chromewebstore.google.com/detail/%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C-python-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-p/lioibcedpohmlcepmignijeddplkejpo)** — free, one click, no account.
-
-2. **Open the runner** — pin the extension, click the icon, paste your code, press Run.
+1. **[Install Python Runner from the Chrome Web Store](https://chromewebstore.google.com/detail/%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C-python-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-p/lioibcedpohmlcepmignijeddplkejpo).** It's free and takes one click.
+2. **Pin the extension** and click its icon. The runner opens in its own tab.
+3. **Drop your `.py` file** into the window, or paste the code.
+4. **Press Run** or Ctrl+Enter. The output appears next to the editor.
 
 <p align="center">
-  <img src="step-1-2-pin.png" alt="Chrome Extensions menu — pin Python Runner">
+  <img src="step-1-2-pin.png" alt="Chrome Extensions menu: pin the Python code runner">
 </p>
 
-There is no first-run wizard, no fields to fill in, nothing to sign up for, and both steps happen once. If you keep the tab pinned, the runner becomes part of the page, like the input box. And if it ever shows stale values, reload the tab once and the real numbers take their place.
+## Python script runner features
 
-## Privacy
+The editor highlights syntax, numbers the lines and indents for you. Press Run or Ctrl+Enter, and the output appears live, like in a Python shell. Errors come with a CPython traceback whose line numbers match your code. If a script asks for something with `input()`, type it in the stdin field. The Stop button halts even an infinite loop.
 
-Nothing leaves your browser. No account. No tracking.
+You can also select code on a web page, right-click it and choose "Run selected Python". Snippets you save stay on your device. There are light and dark themes.
 
-Python Runner has no backend, no analytics and no sign-in. The scripts you run are computed locally from the session you are already using — there is no server to send them to and no database for them to sit in. Uninstall the extension and every trace of it goes with it, settings included, because there are no settings.
+## What this Python executor can run
 
-That is not a policy ambition; it is an architecture fact. With nothing to send and nowhere to send it, privacy stops being a promise and becomes arithmetic. The people who wrote this extension use it themselves, on their own machines, and would notice anything that talked to the network.
+| Works | Does not work |
+|---|---|
+| CPython 3 and the full standard library | Installing other packages with pip, such as `requests` |
+| numpy and pandas, built in | Network access from your script |
+| `input()` through the stdin field | matplotlib, turtle and other graphics |
+| Whole `.py` files, top to bottom | Typing one line at a time, as in a REPL |
+| Saved snippets | Files that persist after a restart |
 
-The full privacy policy says the same thing in more words, for anyone who wants the details in writing.
+## An online Python compiler alternative that works offline
+
+A website that runs Python usually needs a connection, and many send your code to their server. Python Runner runs everything inside your browser, so it keeps running on a plane, behind a corporate firewall or with Wi-Fi turned off. Your work scripts, client data and unfinished homework stay with you.
+
+## Python examples to try
+
+Paste any of these into the runner and press Run.
+
+**Ask for input**
+
+```python
+name = input("Your name: ")
+print(f"Hello, {name}!")
+```
+
+Type your name in the stdin field first.
+
+**Test a regular expression**
+
+```python
+import re
+
+text = "Order 1532 shipped, order 1533 pending"
+print(re.findall(r"\d+", text))  # ['1532', '1533']
+```
+
+**Count days between two dates**
+
+```python
+from datetime import date
+
+print((date(2027, 1, 1) - date(2026, 12, 21)).days)  # 11
+```
+
+**Summarize data with pandas**
+
+```python
+import pandas as pd
+
+sales = pd.DataFrame({"city": ["Boston", "Austin", "Boston"], "total": [120, 80, 200]})
+print(sales.groupby("city")["total"].sum())
+```
+
+## Python Runner vs online code runner websites
+
+| | Python Runner | Typical website |
+|---|---|---|
+| Works without internet | Yes | Usually no |
+| Where your code runs | In your browser | Often on a server |
+| Account | Not needed | Sometimes needed |
+| Install extra packages | No | Some allow it |
+| Charts and graphics | No | Some support them |
+
+## When you need something else
+
+The extension is made for running code quickly, not for building large projects. If you need extra packages, charts, network requests or a debugger, install Python on your computer or use a full IDE.
+
+## FAQ
+
+<details open>
+<summary><b>Is this Python code runner free?</b></summary>
+
+Yes. No account and no sign-in.
+
+</details>
+
+<details>
+<summary><b>Do I need Python installed?</b></summary>
+
+No. The interpreter is part of the extension.
+
+</details>
+
+<details>
+<summary><b>Which Python version does it use?</b></summary>
+
+CPython 3, compiled to WebAssembly with Pyodide.
+
+</details>
+
+<details>
+<summary><b>Can I use numpy and pandas?</b></summary>
+
+Yes, both are built in. You can't install other packages.
+
+</details>
+
+<details>
+<summary><b>Does <code>input()</code> work?</b></summary>
+
+Yes. Type the values in the stdin field.
+
+</details>
+
+<details>
+<summary><b>Does it work offline?</b></summary>
+
+Yes. The interpreter is stored inside the extension.
+
+</details>
+
+<details>
+<summary><b>Where is my code stored?</b></summary>
+
+On your device only. There is no server, analytics or tracking.
+
+</details>
 
 ## Links
 
-- **Install** — [Chrome Web Store](https://chromewebstore.google.com/detail/%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C-python-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-p/lioibcedpohmlcepmignijeddplkejpo): free, one click, no account.
-- **Privacy** — [what is and is not collected](https://pinwisp.com/python-runner/privacy/)
-- **More free tools** — [pinwisp.com](https://pinwisp.com), other small and honest utilities from the same bench.
+- **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C-python-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-p/lioibcedpohmlcepmignijeddplkejpo)
+- **Privacy:** [privacy policy](https://pinwisp.com/python-runner/privacy/)
+- **More free tools:** [pinwisp.com](https://pinwisp.com)
 
-If Python Runner has saved you a setup headache on a locked-down machine, a short review on the store page helps the next subscriber find it faster than any store search does.
+If Python Runner saved you a setup headache, a short review on the store page helps other people find it.
